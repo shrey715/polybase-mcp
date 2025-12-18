@@ -1,0 +1,12 @@
+{
+    "servers": {
+        "polybase-mcp-local": {
+            "url": "http://localhost:8000/mcp",
+            "type": "http"
+        },
+        "polybase-mcp-docker": {
+            "url": "http://localhost:8000/mcp",
+            "type": "http"
+        }
+    }
+}
