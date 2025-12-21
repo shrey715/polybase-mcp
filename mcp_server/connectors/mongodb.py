@@ -29,14 +29,14 @@ class MongoDBConnector(DatabaseConnector):
 
     def list_tables(self) -> list:
         """List all collections in the MongoDB database."""
-        if not self.db:
+        if self.db is None:
             raise Exception("Not connected to any database.")
         
         return self.db.list_collection_names()
 
     def get_schema(self, table_name: str) -> list:
         """Get sample document structure from a MongoDB collection."""
-        if not self.db:
+        if self.db is None:
             raise Exception("Not connected.")
 
         collection = self.db[table_name]
@@ -53,7 +53,7 @@ class MongoDBConnector(DatabaseConnector):
         Format: "collection_name:filter_json" or just "collection_name" to list all.
         Example: "users:{\"active\": true}" or "users"
         """
-        if not self.db:
+        if self.db is None:
             raise Exception("Not connected.")
 
         # Parse the query input
