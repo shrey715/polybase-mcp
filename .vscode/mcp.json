@@ -1,40 +1,16 @@
 {
     "servers": {
         "polybase-postgres": {
-            "type": "stdio",
-            "command": "uv",
-            "args": [
-                "run",
-                "python",
-                "-m",
-                "mcp_server.main",
-                "--db-type",
-                "postgres"
-            ]
+            "type": "http",
+            "url": "http://localhost:8000/mcp"
         },
         "polybase-mongodb": {
-            "type": "stdio",
-            "command": "uv",
-            "args": [
-                "run",
-                "python",
-                "-m",
-                "mcp_server.main",
-                "--db-type",
-                "mongodb"
-            ]
+            "type": "http",
+            "url": "http://localhost:8001/mcp"
         },
         "polybase-mysql": {
-            "type": "stdio",
-            "command": "uv",
-            "args": [
-                "run",
-                "python",
-                "-m",
-                "mcp_server.main",
-                "--db-type",
-                "mysql"
-            ]
+            "type": "http",
+            "url": "http://localhost:8002/mcp"
         }
     }
 }
