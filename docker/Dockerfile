@@ -2,8 +2,11 @@
 
 # ============================================
 # PolyBase MCP Server Dockerfile
-# Multi-database adapter for PostgreSQL & MongoDB
+# Multi-database adapter for PostgreSQL, MongoDB & MySQL
 # ============================================
+
+# Build argument for database type (postgres, mongodb, mysql)
+ARG DB_TYPE=postgres
 
 # Stage 1: Build stage with uv
 FROM python:3.13-slim AS builder
@@ -22,9 +25,12 @@ RUN uv sync --frozen --no-dev
 # Stage 2: Runtime stage
 FROM python:3.13-slim AS runtime
 
+# Re-declare ARG after FROM to use it in this stage
+ARG DB_TYPE
+
 # Labels for Docker MCP Toolkit
 LABEL org.opencontainers.image.title="PolyBase MCP Server"
-LABEL org.opencontainers.image.description="Universal SQL Adapter for PostgreSQL, Supabase & MongoDB"
+LABEL org.opencontainers.image.description="Universal SQL Adapter for PostgreSQL, MongoDB & MySQL"
 LABEL org.opencontainers.image.vendor="polybase"
 LABEL ai.docker.mcp.compatible="true"
 
@@ -46,6 +52,7 @@ ENV PYTHONUNBUFFERED=1
 ENV UVICORN_HOST="0.0.0.0"
 ENV FASTMCP_HOST="0.0.0.0"
 ENV MCP_HOST="0.0.0.0"
+ENV DB_TYPE=${DB_TYPE}
 
 # Switch to non-root user
 USER mcpuser
@@ -57,5 +64,6 @@ EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
     CMD python -c "import socket; s = socket.socket(); s.settimeout(2); s.connect(('localhost', 8000)); s.close()" || exit 1
 
-# Run MCP server
-CMD ["python", "-m", "mcp_server.main"]
+CMD ["sh", "-c", "python -m mcp_server.main --db-type $DB_TYPE"]
+
+
